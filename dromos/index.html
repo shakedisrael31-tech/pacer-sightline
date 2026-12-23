@@ -896,7 +896,7 @@ const sun=new THREE.DirectionalLight(0xffffff,2.1); sun.position.set(45,110,60);
 const fill=new THREE.DirectionalLight(0xffffff,0.8); fill.position.set(-50,40,-40); scene.add(fill);
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(400,400),new THREE.ShadowMaterial({opacity:0.2})); ground.rotation.x=-Math.PI/2; ground.receiveShadow=true; scene.add(ground);
 const grid=new THREE.GridHelper(100,20,0x9aa0a6,0xc2c7cc); grid.material.opacity=0.35; grid.material.transparent=true; grid.position.y=0.01; scene.add(grid);
-const camera=new THREE.PerspectiveCamera(30,1,1,1200), orbit=new OrbitControls(camera,renderer.domElement); orbit.enableDamping=true; orbit.minDistance=14; orbit.maxDistance=320; orbit.zoomSpeed=0.6; orbit.maxPolarAngle=Math.PI*0.62;
+const camera=new THREE.PerspectiveCamera(30,1,1,1200), orbit=new OrbitControls(camera,renderer.domElement); orbit.enableDamping=true; orbit.minDistance=14; orbit.maxDistance=560; orbit.zoomSpeed=0.6; orbit.maxPolarAngle=Math.PI*0.62;
 // ---- groups and parts
 const G={}; for(const k of ['body','drawer','neck0','neck1','neck2','armR','armL','wheelR','wheelL']) G[k]=new THREE.Group();
 G.body.matrixAutoUpdate=false; scene.add(G.body); G.body.add(G.drawer,G.neck0,G.armR,G.armL); G.neck0.add(G.neck1,G.neck2); G.neck0.position.set(0,LO.H.y,LO.H.z);
